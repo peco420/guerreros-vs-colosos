@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>⚔️GUERREROS VS COLOSOS🏹</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="main-menu">
+        <h1>⚔️GUERREROS VS COLOSOS🏹</h1>
+        <h2>Desarrollado por PECO</h2>
+        <h3>GRACIAS POR TESTEAR EL JUEGO</h3>
+        <p>¡La última esperanza de Aethel descansa sobre tus hombros!</p>
+        <nav id="main-menu-nav">
+            <button id="home-btn" class="main-menu-button" accesskey="I" title="Atajo: Alt + I">🏠 Inicio</button>
+            <button id="continue-btn" class="main-menu-button" accesskey="C" title="Atajo: Alt + C" style="display: none;">Continuar Partida</button>
+            <button id="level-map-btn" class="main-menu-button" accesskey="J" title="Atajo: Alt + J">Mapa de Niveles</button>
+            <button id="shop-btn" class="main-menu-button" accesskey="T" title="Atajo: Alt + T">Tienda</button>
+            <button id="missions-btn" class="main-menu-button" accesskey="L" title="Atajo: Alt + L">Misiones</button>
+            <button id="achievements-btn" class="main-menu-button" accesskey="G" title="Atajo: Alt + G">Logros</button>
+            <button id="arsenal-btn" class="main-menu-button" accesskey="A" title="Atajo: Alt + A">Arsenal</button>
+            <button id="warriors-btn" class="main-menu-button" accesskey="W" title="Atajo: Alt + W">Guerreros</button>
+            <button id="multiplayer-btn" class="main-menu-button" accesskey="M" title="Atajo: Alt + M" disabled>2 Players</button>
+        </nav>
+        <div id="high-score-container">
+            <div id="high-score">Puntuación Máxima: 0</div>
+            <button id="clear-save-btn" class="main-menu-button small-btn" accesskey="B" title="Atajo: Alt + B" disabled>Borrar Progreso</button>
+        </div>        
+        <p class="unlock-info"><strong>¡Completa el juego para desbloquear el modo 2 players local!</strong></p>
+        <a href="#game-rules" class="scroll-down-btn" title="Ver Guía del Juego">▼</a>
+        <div id="game-rules" class="game-info-box">
+            <h2>📜 Guía del Guerrero</h2>
+            <ul>
+                <li>🎯 <strong>Tu Misión</strong>
+                    <p>Sobrevive a 4 niveles repletos de enemigos únicos. Acumula <strong>5000 puntos</strong> en cada nivel para invocar y derrotar al coloso que lo custodia.</p>
+                </li>
+                <li>🕹️ <strong>Controles:</strong>
+                    <ul>
+                        <li><strong>Jugador 1:</strong> Usa las flechas <strong>← →</strong> para moverte y la <strong>Barra Espaciadora</strong> para disparar.</li>
+                        <li><strong>Jugador 2 (Multijugador):</strong> Usa las teclas <strong>A / D</strong> para moverte y la tecla <strong>F</strong> para disparar.</li>
+                        <li><strong>Pausa:</strong> Presiona la tecla <strong>P</strong> para pausar la partida.</li>
+                        <li><strong>Guardado Rápido:</strong> Presiona la tecla <strong>S</strong> para guardar tu progreso en cualquier momento.</li>
+                    </ul>
+                </li>
+                <li>💡 <strong>Mecánicas y Consejos:</strong>
+                    <ul>
+                        <li><strong>Economía del Juego:</strong>
+                            <ul>
+                                <li>🪙 <strong>Fragmentos Colosales:</strong> Se obtienen al derrotar enemigos. Úsalos en la tienda para comprar mejoras y consumibles.</li>
+                                <li>✨ <strong>Ecos de Gloria:</strong> Se obtienen al final de cada partida según tu puntuación. Úsalos para comprar cosméticos de prestigio como el Aura Espectral.</li>
+                                <li>💎 <strong>Diamantes Espectrales:</strong> La moneda más rara. Se intercambian por una gran cantidad de Fragmentos. Sirven para adquirir tesoros únicos, como mascotas.</li>
+                            </ul>
+                        </li>
+                        <li><strong>Habilidades Especiales (Tecla Shift):</strong>
+                            <ul>
+                                <li><strong>Cuchillas Espectrales (Pícaro):</strong> ¡Úsalas defensivamente! Actívalas justo antes de una lluvia de proyectiles para anularlos y crear una apertura para atacar. Mientras giran, eres invencible.</li>
+                                <li><strong>Pulso Espectral (Guardián):</strong> Es una herramienta de supervivencia. Actívala para volverte intangible y destruir proyectiles cercanos. Ideal para escapar de situaciones sin salida.</li>
+                            </ul>
+                        </li>
+                        <li><strong>Mascotas de Prestigio:</strong>
+                            <ul>
+                                <li><strong>Wisp Guardián:</strong> Este fiel compañero tiene una pequeña probabilidad de sacrificarse para anular un golpe mortal y otorgarte 10 segundos de invencibilidad. ¡Puede cambiar el rumbo de una batalla!</li>
+                                <li><strong>Zorro Veloz:</strong> Otorga una habilidad de esquiva (dash). Pulsa dos veces rápidamente una tecla de dirección (<strong>←←</strong> o <strong>→→</strong>) para realizar un movimiento rápido e invencible.</li>
+                            </ul>
+                        </li>
+                        <li><strong>El Anillo del Vacío:</strong>
+                            <p>Un artefacto de poder legendario. Recupéralo al derrotar a la Aberración del Vacío para desbloquear permanentemente la habilidad <strong>Pulso Espectral</strong> para TODOS los héroes.</p>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+        <div id="game-lore" class="game-info-box" style="margin-top: 20px;">
+            <h2>📜 La Leyenda de los Colosos 📜</h2>
+            <p>Una sombra se cierne sobre el reino de Aethel. Los Colosos, titanes de eras olvidadas, han despertado para corromper la tierra y aprisionar a sus más valientes campeones. El Mago de Fuego, el Pícaro Veloz, el Señor de la Tormenta... todos han caído.</p>
+            <p>Eres la última esperanza. Como el único guerrero que queda en pie, debes adentrarte en los dominios profanados de los Colosos. Derrótalos, libera a tus compañeros caídos y avanza hacia el corazón de la oscuridad para enfrentarte a su maestro: la temible <strong>Sierpe del Vacío</strong>.</p>
+            <p>Pero la batalla no termina ahí. El verdadero poder de la Sierpe está atado a un artefacto de poder incalculable: <strong>El Anillo del Vacío</strong>. Al reclamarlo, desatarás la furia final de la bestia, una Aberración corrupta que lo protegerá con su vida. Solo recuperando el Anillo podrás liberar su poder y otorgar la habilidad definitiva a todos los héroes, restaurando para siempre la luz en Aethel.</p>
+        </div>
+    </div>
+    <div id="character-select" style="display: none;">
+        <h2>Elige tu Héroe</h2>
+        <div class="character-container">
+            <div class="character-card" id="select-elf">
+                <h3>Elfo Arquero</h3>
+                <p>Un personaje inicial viable con una utilidad de control de masas.</p>
+                <div class="character-image">🧝‍♂️</div>
+                <button class="select-char-btn" data-char="elf">Jugar como Elfo</button>
+            </div>
+            <div class="character-card" id="select-mage">
+                <h3>Mago de Fuego</h3>
+                <p>El "mata-jefes" por excelencia.</p>
+                <div class="locked-char">🔒<br>Derrota al Dragón Infernal para rescatarlo.</div>
+                <div class="character-image">🧙‍♂️</div>
+                <button class="select-char-btn" data-char="mage" style="display: none;">Jugar como Mago</button>
+            </div>
+            <div class="character-card" id="select-rogue">
+                <h3>Pícaro Veloz</h3>
+                <p>El DPS de alta velocidad con opciones defensivas.<br><small><strong>Habilidad (Shift):</strong> Cuchillas Espectrales.</small></p>
+                <div class="locked-char">🔒<br>Derrota al Dragón de las Sombras para rescatarlo.</div>
+                <div class="character-image">🥷</div>
+                <button class="select-char-btn" data-char="rogue" style="display: none;">Jugar como Pícaro</button>
+            </div>
+            <div class="character-card" id="select-sentinel">
+                <h3>Señor de la Tormenta</h3>
+                <p>El rey indiscutible de la limpieza de hordas.</p>
+                <div class="locked-char">🔒<br>Derrota al Gólem de Cristal para rescatarlo.</div>
+                <div class="character-image">🔱</div>
+                <button class="select-char-btn" data-char="sentinel" style="display: none;">Jugar como Señor de la Tormenta</button>
+            </div>
+            <div class="character-card" id="select-spectral">
+                <h3>Guardián Espectral</h3>
+                <p>El superviviente definitivo, un "todoterreno" de élite.<br><small><strong>Habilidad (Shift):</strong> Pulso Espectral.</small></p>
+                <div class="locked-char">🔒<br>Completa el juego para liberarlo del vacío.</div>
+                <div class="character-image">🛡️</div>
+                <button class="select-char-btn" data-char="spectral" style="display: none;">Jugar como Guardián</button>
+            </div>
+        </div>
+        <button id="back-to-menu-btn">↩️ Volver al Menú</button>
+    </div>
+
+    <!-- Menú de Selección de Habilidad del Pícaro (NUEVO) -->
+    <div id="rogue-ability-select" class="level-complete-menu" style="display: none;">
+        <h2>Elige tu Habilidad</h2>
+        <p>Has desbloqueado el Pulso Espectral. ¿Qué habilidad usará el Pícaro?</p>
+        <div class="level-complete-options">
+            <button id="select-blades-btn" class="main-menu-button" data-ability="blades">
+                Cuchillas Espectrales 🥷
+                <small style="display: block; font-weight: normal;">Defensivas y ofensivas. Anulan proyectiles.</small>
+            </button>
+            <button id="select-pulse-btn" class="main-menu-button" data-ability="pulse">
+                Pulso Espectral 💍
+                <small style="display: block; font-weight: normal;">Supervivencia pura. Te vuelve intangible.</small>
+            </button>
+        </div>
+    </div>
+
+    <!-- Interfaz de la Tienda -->
+    <div id="shop-menu" style="display: none;">
+        <h2>🏪 Tienda del Coloso</h2>
+        <div class="currency-display">
+            <span>Fragmentos: </span><span id="shop-coins">0</span> 🪙 | 
+            <span>Ecos: </span><span id="shop-glory">0</span> ✨ |
+            <span>Diamantes: </span><span id="shop-diamonds">0</span> 💎
+        </div>
+        <div id="shop-items-container">
+            <!-- Los artículos de la tienda se generarán aquí con JS -->
+        </div>
+        <div class="shop-tabs">
+            <button class="shop-tab-btn active" data-tab="consumables">Consumibles</button>
+            <button class="shop-tab-btn" data-tab="upgrades">Mejoras</button>
+            <button class="shop-tab-btn" data-tab="prestige">Prestigio ✨</button>
+            <button class="shop-tab-btn" data-tab="special">Tesoros 💎</button>
+        </div>
+        <button id="close-shop-btn">↩️ Volver</button>
+    </div>
+
+    <!-- Interfaz del Arsenal/Inventario -->
+    <div id="arsenal-menu" style="display: none;">
+        <h2>🛡️ Arsenal del Guerrero</h2>
+        <p>Aquí puedes ver todas tus mejoras permanentes adquiridas.</p>
+        <div id="arsenal-items-container" data-listener-attached="false">
+            <!-- Las mejoras se generarán aquí con JS -->
+        </div>
+        <button id="close-arsenal-btn">↩️ Volver</button>
+    </div>
+
+    <!-- Interfaz de Misiones/Logros -->
+    <div id="missions-menu" style="display: none;">
+        <h2>📜 Misiones del Reino</h2>
+        <p>Completa hazañas para ganar Ecos de Gloria y forjar tu leyenda.</p>
+        <div id="missions-container">
+            <!-- Las misiones se generarán aquí con JS -->
+        </div>
+        <button id="close-missions-btn">↩️ Volver</button>
+    </div>
+
+    <!-- Interfaz de Logros (Nueva) -->
+    <div id="achievements-menu" style="display: none;">
+        <h2>🏆 Logros Colosales</h2>
+        <p>Completa hazañas para ganar Fragmentos Colosales y acelerar tu progreso.</p>
+        <div id="achievements-container">
+            <!-- Los logros se generarán aquí con JS -->
+        </div>
+        <button id="close-achievements-btn">↩️ Volver</button>
+    </div>
+
+    <!-- Interfaz de Guerreros (NUEVO) -->
+    <div id="warriors-menu" style="display: none;">
+        <h2>⚔️ Tus Guerreros ⚔️</h2>
+        <p>Revisa el estado y equipamiento de tus héroes desbloqueados.</p>
+        <div id="warriors-container">
+            <!-- Los héroes se generarán aquí con JS -->
+        </div>
+        <button id="close-warriors-btn">↩️ Volver</button>
+    </div>
+
+    <!-- Notificación de Logro de Monedas (Nueva) -->
+    <div id="coin-achievement-toast" class="toast coin-toast"></div>
+
+
+    <!-- Menú de Transición de Nivel (Reutilizable) -->
+    <div id="level-transition-menu" class="level-complete-menu" style="display: none;">
+        <h2 id="transition-title">¡Nivel Superado!</h2>
+        <p id="transition-text">¿Qué quieres hacer ahora?</p>
+        <div class="level-complete-options">
+            <button id="transition-map-btn">Volver al Mapa</button>
+            <button id="transition-shop-btn">Visitar Tienda</button>
+            <button id="transition-change-char-btn">Elegir Héroe</button>
+        </div>
+    </div>
+
+    <!-- Nueva Sección del Mapa Conceptual Integrada -->
+    <section id="map-section">
+        <div class="map-header">
+            <h2>El Ascenso de Aethel</h2>
+            <p>Selecciona tu destino, guerrero.</p>
+            <button id="map-back-to-menu-btn" class="main-menu-button">Volver al Menú Principal</button>
+        </div>
+        <div id="map-container">
+            <!-- SVG para dibujar el camino entre los nodos -->
+            <svg class="level-path" viewBox="0 0 1200 450" preserveAspectRatio="none">
+                <path id="path-1-2" d="M165 345 C 280 300, 300 200, 405 195" />
+                <path id="path-2-3" d="M405 195 C 480 250, 550 350, 645 325" />
+                <path id="path-3-4" d="M645 325 C 750 280, 800 150, 885 165" />
+                <path id="path-4-5" d="M885 165 C 950 200, 1050 300, 1125 295" />
+            </svg>
+            <!-- Los nodos de nivel se posicionarán con CSS sobre la imagen de fondo -->
+            <div class="level-node" id="level-node-1" data-level="1">
+                <div class="level-icon">🌋</div>
+                <h4>Tierras Ardientes</h4>
+                <span class="level-status"></span>
+            </div>
+            <div class="level-node" id="level-node-2" data-level="2">
+                <div class="level-icon">👤</div>
+                <h4>Páramos Sombríos</h4>
+                <span class="level-status"></span>
+            </div>
+            <div class="level-node" id="level-node-3" data-level="3">
+                <div class="level-icon">🐲</div>
+                <h4>Cavernas de Cristal</h4>
+                <span class="level-status"></span>
+            </div>
+            <div class="level-node" id="level-node-4" data-level="4">
+                <div class="level-icon">💀</div>
+                <h4>El Corazón del Vacío</h4>
+                <span class="level-status"></span>
+            </div>
+            <div class="level-node" id="level-node-5" data-level="5">
+                <div class="level-icon">🌀</div>
+                <h4>Aberración del Vacío</h4>
+                <span class="level-status"></span>
+            </div>
+        </div>
+    </section>
+
+    <div id="game-container" style="display: none;">
+        <h1>⚔️GUERREROS VS COLOSOS🏹</h1>
+        <canvas id="gameCanvas" width="800" height="500"></canvas>
+        <div id="ui">
+            <div class="ui-section" id="ui-left">
+                <div id="lives">Vidas: ❤️❤️❤️</div>
+                <div id="shields">Escudos: 0</div>
+                <div id="skill">Triple Disparo: ❌</div>
+                <div id="skill-timer-container" style="display: none;">
+                    <div id="skill-timer-bar"></div>
+                </div>
+                <div id="slow-motion-timer-container" style="display: none;">
+                    <div id="slow-motion-timer-bar"></div>
+                </div>
+            </div>
+            <div class="ui-section" id="ui-center">
+                <div id="score">Puntuación: 0</div>
+                <div id="target">Jefe en: 5000 pts</div>
+                <div id="combo-display">
+                    <div id="combo-text"></div>
+                    <div id="combo-timer-bar-container"><div id="combo-timer-bar"></div></div>
+                </div>
+                <div id="phase-cooldown-display" style="display: none;"></div>
+                <div id="glory-echoes-display">Ecos: 0 ✨</div>
+                <div id="coins-display">Fragmentos: 0 🪙</div>
+                <div id="ring-indicator" style="display: none;">💍 Pulso Espectral Global</div>
+            </div>
+            <div class="ui-section" id="ui-right">
+                <div id="achievement-toast" class="toast"></div>
+                <div id="speed-display">Velocidad: 1.0</div>
+                <div id="enemies-destroyed-display" style="display: none;"></div> <!-- Contador oculto -->
+                <div id="boss-health" style="display: none;">Jefe: ██████████</div>
+            </div>
+        </div>
+        <div id="controls">
+            <button id="pause-btn" type="button">⏸️ Pausa</button>
+            <button id="ingame-main-menu-btn" type="button">🏠 Menú Principal</button>
+            <button id="restart-btn" style="display:none;">↺ Reiniciar</button>
+        </div>
+    </div>
+    <script src="game.js"></script>
+</body>
+</html>

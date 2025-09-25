@@ -1,0 +1,1276 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lato:wght@400;700&display=swap');
+
+/* =================================
+ *      VARIABLES Y ESTILOS BASE
+ * ================================= */
+:root {
+    --font-title: 'Cinzel', serif;
+    --font-body: 'Lato', sans-serif;
+
+    --color-primary: #2ce8e8; /* Cian neón para UI principal */
+    --color-secondary: #ffd700; /* Dorado para highlights, dinero, prestigio */
+    --color-danger: #ff4757; /* Rojo/Rosa para peligro, daño */
+    --color-success: #2ecc71; /* Verde para éxito, completado */
+    --color-special: #9b59b6; /* Púrpura para habilidades especiales, magia */
+    --color-map: #e67e22; /* Naranja para el mapa */
+
+    --color-dark-bg: #0a0f14;
+    --color-dark-ui: #1a222b;
+    --color-text: #ecf0f1;
+    --color-text-muted: #bdc3c7;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    /* Se reemplaza el gradiente por una imagen de fondo */
+    background-image: url('img/img.png'); /* <-- Usando tu imagen de fondo */
+    background-size: cover; /* Cubre toda la pantalla */
+    background-position: center; /* Centra la imagen */
+    background-repeat: no-repeat; /* Evita que la imagen se repita */
+    background-attachment: fixed; /* Mantiene el fondo fijo al hacer scroll */
+    color: white;
+    margin: 0;
+    /* Se elimina el padding para que el fondo ocupe toda la pantalla */
+}
+
+/* Scrollbar personalizado para que coincida con el tema oscuro */
+::-webkit-scrollbar {
+    width: 12px;
+}
+::-webkit-scrollbar-track {
+    background: var(--color-dark-bg);
+}
+::-webkit-scrollbar-thumb {
+    background-color: #444;
+    border-radius: 10px;
+    border: 2px solid var(--color-dark-bg);
+}
+::-webkit-scrollbar-thumb:hover {
+    background-color: #555;
+}
+
+/* =================================
+ *      ANIMACIONES Y TRANSICIONES
+ * ================================= */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.menu-screen {
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+#main-menu {
+    background-color: rgba(0, 0, 0, 0.5); /* Fondo semitransparente para legibilidad */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; /* Ocupa al menos la altura de la ventana, permitiendo scroll */
+    text-align: center;
+    position: relative; /* Necesario para posicionar el botón de scroll relativo a este menú */
+    padding: 40px 20px; /* Añade espacio para que no se pegue a los bordes */
+    box-sizing: border-box; /* Asegura que el padding no aumente el tamaño total */
+}
+
+#main-menu h1 {
+    font-family: var(--font-title);
+    font-size: 48px;
+    animation: fadeInUp 0.8s ease-out;
+    margin-bottom: 20px;
+    text-shadow: 0 0 15px var(--color-primary);
+}
+
+#main-menu p {
+    font-size: 20px;
+    max-width: 600px;
+    margin-bottom: 40px;
+}
+
+#main-menu-nav {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+#high-score-container {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+#high-score {
+    font-size: 22px;
+    font-weight: bold;
+    color: var(--color-secondary);
+    padding: 10px 20px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+}
+
+.main-menu-button {
+    padding: 12px 25px;
+    font-size: 18px;
+    font-weight: bold;
+    border: 2px solid #333;
+    border-radius: 10px;
+    cursor: pointer;
+    background: linear-gradient(145deg, #3a3a3a, #2a2a2a);
+    color: white;
+    transition: all 0.3s;
+    text-shadow: 1px 1px 3px black;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+}
+
+.main-menu-button:hover:not(:disabled) {
+    background: linear-gradient(145deg, #4a4a4a, #3a3a3a);
+    border-color: var(--color-secondary);
+    color: var(--color-secondary);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4), 
+                0 0 15px rgba(255, 215, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.2);
+}
+
+.main-menu-button.small-btn {
+    padding: 8px 15px;
+    font-size: 14px;
+    background: #444;
+}
+
+.main-menu-button:disabled {
+    background: #555;
+    color: #aaa;
+    cursor: not-allowed;
+    opacity: 0.6;
+    border-color: #555;
+}
+
+.unlock-info {
+    font-size: 14px;
+    margin-top: 10px;
+    color: #ccc;
+}
+.scroll-down-btn {
+    font-size: 30px;
+    color: white;
+    text-decoration: none;
+    animation: bounce 2s infinite;
+    position: absolute; /* Posicionado relativo al #main-menu */
+    bottom: 20px;
+    left: 50%; /* Centrado horizontalmente */
+    transform: translateX(-50%);
+}
+
+.game-info-box {
+    text-align: left;
+    max-width: 800px;
+    margin: 40px auto;
+    background: rgba(10, 15, 20, 0.7);
+    backdrop-filter: blur(5px);
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid rgba(44, 232, 232, 0.2);
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-15px);
+    }
+    60% {
+        transform: translateY(-7px);
+    }
+}
+
+.game-info-box h2 {
+    font-family: var(--font-title);
+    animation: fadeInUp 0.5s ease-out both;
+    text-align: center;
+}
+
+.game-info-box ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.game-info-box li {
+    margin-top: 15px;
+}
+
+#game-lore {
+    margin-top: 40px; /* Añade más espacio sobre la sección de la historia */
+}
+
+.level-complete-menu {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    z-index: 100;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+.level-complete-menu h2 {
+    font-size: 42px;
+    font-family: var(--font-title);
+    color: var(--color-success);
+    text-shadow: 0 0 15px var(--color-success);
+    margin-bottom: 15px;
+}
+
+.level-complete-menu p {
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+.level-complete-options {
+    display: flex;
+    gap: 20px;
+}
+
+#transition-map-btn, #transition-change-char-btn, #transition-shop-btn {
+    padding: 15px 30px;
+    font-size: 18px;
+    font-weight: bold;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s; 
+}
+#transition-map-btn {
+    background: var(--color-success);
+    color: white; 
+}
+
+#transition-next-btn:hover {
+    background: #27ae60;
+}
+
+#transition-change-char-btn {
+    background: var(--color-map);
+    color: white;
+}
+
+#transition-change-char-btn:hover {
+    background: #d35400; /* Un naranja más oscuro */
+}
+
+#transition-shop-btn {
+    background: var(--color-special); /* Purple */
+    color: white;
+}
+
+#transition-shop-btn:hover {
+    background: #8e44ad;
+}
+
+#character-select {
+    background-color: rgba(0, 0, 0, 0.5); /* Fondo semitransparente para legibilidad */
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    text-align: center;
+}
+
+#character-select h2 {
+    font-family: var(--font-title);
+    font-size: 36px;
+    margin-bottom: 30px;
+    text-shadow: 0 0 10px #fff;
+}
+
+.character-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-bottom: 40px;
+    max-width: 1400px;
+}
+
+.character-card {
+    background: rgba(0, 0, 0, 0.3);
+    border: 2px solid #2ce8e8;
+    border-radius: 15px;
+    padding: 20px;
+    backdrop-filter: blur(3px);
+    transition: all 0.3s ease;
+    position: relative;
+    display: flex; /* Activar flexbox */
+    flex-direction: column; /* Alinear elementos verticalmente */
+    align-items: center; /* Centrar horizontalmente */
+    text-align: center; /* Centrar texto si es necesario */
+    animation: fadeInUp 0.5s ease-out both; /* 'both' mantiene el estado final */
+}
+
+.character-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(44, 232, 232, 0.3);
+}
+
+.character-card h3 {
+    font-family: var(--font-title);
+    margin-top: 0;
+    font-size: 24px;
+    color: var(--color-secondary);
+}
+
+.character-card p {
+    font-size: 16px;
+    min-height: 40px;
+}
+
+.character-card .character-image {
+    font-size: 50px; /* Tamaño grande para que se destaquen */
+    margin-bottom: 10px; /* Espacio entre la imagen y el botón */
+    text-align: center; /* Asegura que el emoji esté centrado */
+    display: block; /* Evita problemas de alineación */
+}
+
+
+.locked-char {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    color: #ff4d4d;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 13px; /* to fit inside border */
+    padding: 10px;
+    line-height: 1.4;
+}
+
+/* --- Estilos de la Tienda --- */
+#shop-menu {
+    display: none; /* Se controla con JS */
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start; /* Alinear arriba */
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    z-index: 200;
+    padding-top: 5vh;
+    box-sizing: border-box;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+#shop-menu h2 {
+    font-family: var(--font-title);
+    font-size: 42px;
+    color: var(--color-secondary);
+    text-shadow: 0 0 15px var(--color-secondary);
+}
+
+.currency-display {
+    font-size: 24px;
+    margin-bottom: 20px;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 10px 20px;
+    border-radius: 10px;
+}
+
+#shop-items-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    width: 80%;
+    max-width: 1200px;
+    height: 60vh;
+    overflow-y: auto;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid var(--color-secondary);
+    border-radius: 15px;
+}
+
+.shop-item {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    padding: 15px;
+    display: grid; /* Usamos grid para un mejor control */
+    grid-template-columns: 80px 1fr; /* Columna para el icono, columna para el texto */
+    grid-template-rows: auto 1fr auto; /* Filas para título, descripción y precio/botón */
+    gap: 10px 15px;
+    align-items: center;
+    animation: fadeInUp 0.4s ease-out both;
+}
+
+.shop-item-icon {
+    grid-row: 1 / -1; /* El icono ocupa todas las filas */
+    font-size: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    height: 100%;
+}
+
+.shop-item h3 { grid-column: 2; margin: 0; color: #3cbc8d; }
+.shop-item p { grid-column: 2; font-size: 14px; color: #ccc; margin: 0; }
+.shop-item .price { grid-column: 2; font-size: 18px; font-weight: bold; color: var(--color-secondary); margin-bottom: 5px; }
+.shop-item .buy-btn {
+    grid-column: 2;
+    padding: 10px;
+    font-size: 16px;
+    background: var(--color-success);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+.shop-item .buy-btn:disabled { background: #555; cursor: not-allowed; }
+.shop-item .buy-btn.purchased { background: #f39c12; cursor: default; }
+
+.shop-tabs {
+    margin: 20px 0;
+}
+
+.shop-tab-btn {
+    padding: 10px 20px;
+    font-size: 16px;
+    background: #444;
+    color: white;
+    border: 1px solid #666;
+    cursor: pointer;
+}
+
+.shop-tab-btn.active[data-tab="consumables"] { background: var(--color-success); border-color: var(--color-success); }
+.shop-tab-btn.active[data-tab="upgrades"] { background: var(--color-primary); border-color: var(--color-primary); }
+.shop-tab-btn.active[data-tab="prestige"] { background: var(--color-secondary); border-color: var(--color-secondary); color: black; }
+.shop-tab-btn.active[data-tab="special"] { background: var(--color-special); border-color: var(--color-special); }
+
+#close-shop-btn, #close-arsenal-btn { margin-top: 10px; background: #c0392b; color: white; padding: 12px 24px; font-size: 16px; border: none; border-radius: 8px; cursor: pointer; }
+
+/* --- Estilos de la Sección del Mapa Integrada --- */
+#map-section { 
+    display: none; /* Oculto por defecto, JS lo mostrará */
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background-color: rgba(0, 0, 0, 0.6); /* Un poco más transparente para ver el fondo */
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.map-header {
+    margin-bottom: 20px;
+    text-align: center; /* Centra todo el contenido del encabezado */
+}
+
+.map-header h2 {
+    font-family: var(--font-title);
+    font-size: 42px;
+    color: var(--color-map); /* Naranja */
+    text-shadow: 0 0 15px var(--color-map);
+    margin: 20px 0 10px 0; 
+}
+
+.map-header p {
+    font-size: 18px;
+    color: var(--color-text-muted);
+    margin: 0 0 30px 0;
+}
+
+#map-container {
+    position: relative;
+    width: 1200px;
+    height: 450px;
+    background-image: url('img/mapa_aethel.png');
+    background-size: cover;
+    background-position: center;
+    border: 2px solid var(--color-map);
+    border-radius: 15px;
+    box-shadow: 0 0 30px rgba(230, 126, 34, 0.5); /* Sombra naranja para resaltar */
+    padding: 20px;
+    box-sizing: border-box;
+    overflow: hidden; 
+}
+
+.level-node {
+    width: 90px; /* Ligeramente más pequeño para integrarse mejor */
+    height: 90px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    cursor: pointer; 
+    transition: all 0.3s ease;
+    position: absolute; /* Posicionamiento absoluto para colocar sobre el mapa */
+    border: 3px solid #4a4a4a;
+    background: #2c3e50;
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Transición suave para hover */
+}
+
+.level-node .level-icon { font-size: 36px; }
+
+.level-node h4 { 
+    margin: 5px 0 0 0;
+    font-size: 11px; /* Ligeramente más pequeño */
+    color: var(--color-text);
+}
+
+.level-node .level-status {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    font-size: 20px;
+}
+
+/* === AJUSTA LA POSICIÓN DE TUS NIVELES AQUÍ === */
+/* Posiciones ajustadas para el mapa de 1200x450px con espaciado regular */
+#level-node-1 { top: 300px; left: 120px; }
+#level-node-2 { top: 150px; left: 360px; }
+#level-node-3 { top: 280px; left: 600px; }
+#level-node-4 { top: 120px; left: 840px; }
+#level-node-5 { top: 250px; left: 1080px; }
+
+/* Estilos específicos para cada nodo para que coincidan con el arte conceptual */
+#level-node-1 .level-icon { filter: drop-shadow(0 0 5px #ff8c00); } /* Volcán */
+#level-node-2 .level-icon { filter: drop-shadow(0 0 8px #9400d3); } /* Espectro */
+#level-node-3 .level-icon { filter: drop-shadow(0 0 8px #00ffff); } /* Dragón de cristal */
+#level-node-4 .level-icon { font-size: 36px; filter: drop-shadow(0 0 10px #ffffff); } /* Guadaña */
+#level-node-5 { border-color: var(--color-special); background: #1a001a; } /* Portal del Vacío */
+#level-node-5 .level-icon { animation: spin 4s linear infinite; }
+
+.level-node.unlocked {
+    border-color: var(--color-secondary); /* Amarillo para el nivel actual */
+    animation: pulse-yellow 2s infinite; 
+}
+
+.level-node.unlocked:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 20px var(--color-secondary); 
+}
+
+.level-node.completed {
+    border-color: var(--color-success); /* Verde para completado */
+    background: #27ae60;
+}
+
+.level-node.completed:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 20px var(--color-success); 
+}
+
+.level-node.locked {
+    border-color: var(--color-special);
+    background: #2c2c3b;
+    cursor: not-allowed;
+    opacity: 0.7; 
+    filter: grayscale(60%);
+    animation: pulse-dark 3s infinite;
+}
+.level-node.locked:hover {
+    transform: none; /* No queremos que se escale al pasar el raton */
+    box-shadow: none;
+}
+
+@keyframes spin { 
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* --- Estilos para los Caminos del Mapa --- */
+.level-path {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Para que el SVG no bloquee los clics en los nodos */
+}
+
+.level-path path {
+    fill: none;
+    stroke: rgba(255, 215, 0, 0.8); /* Color dorado brillante para el camino */
+    stroke-width: 5;
+    stroke-linecap: round;
+    filter: drop-shadow(0 0 5px var(--color-secondary));
+    /* Prepara la animación de dibujado */
+    stroke-dasharray: 1000; /* Un valor grande que cubra cualquier camino */
+    stroke-dashoffset: 1000; /* Empieza "oculto" */
+}
+
+.level-path path.path-unlocked {
+    animation: draw-path 2s ease-out forwards; /* Aplica la animación */
+}
+
+@keyframes draw-path {
+    to { stroke-dashoffset: 0; } /* Anima el camino hasta que esté completamente visible */
+}
+
+@keyframes pulse-dark {
+    0% { box-shadow: 0 0 10px rgba(155, 89, 182, 0.3); }
+    50% { box-shadow: 0 0 20px rgba(155, 89, 182, 0.6); }
+    100% { box-shadow: 0 0 10px rgba(155, 89, 182, 0.3); }
+}
+
+/* --- Estilos de Misiones/Logros --- */
+#missions-menu {
+    display: none; /* Se controla con JS */
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    z-index: 200;
+    padding-top: 5vh;
+    box-sizing: border-box;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+#missions-menu h2 {
+    font-family: var(--font-title);
+    font-size: 42px;
+    color: var(--color-map);
+    text-shadow: 0 0 15px var(--color-map);
+}
+
+#missions-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 80%;
+    max-width: 900px;
+    height: 65vh;
+    overflow-y: auto;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid var(--color-map);
+    border-radius: 15px;
+}
+
+.mission-item {
+    background: rgba(255, 255, 255, 0.05);
+    border-left: 5px solid #7f8c8d; /* Gris por defecto (bloqueado) */
+    padding: 15px 20px;
+    border-radius: 8px;
+    transition: all 0.3s;
+    animation: fadeInUp 0.4s ease-out both;
+}
+
+.mission-item.unlocked {
+    border-left-color: var(--color-success); /* Verde para desbloqueado */
+    background: rgba(46, 204, 113, 0.15);
+}
+
+.mission-item h3 {
+    margin: 0 0 5px 0;
+    color: var(--color-text);
+    font-size: 18px;
+}
+
+.mission-item.locked h3::before {
+    content: '🔒 ';
+    display: inline-block;
+    margin-right: 10px;
+}
+
+.mission-item.unlocked h3::before {
+    content: '✅ ';
+    color: var(--color-success);
+    display: inline-block;
+    margin-right: 10px;
+}
+
+.mission-item p {
+    margin: 0;
+    color: var(--color-text-muted);
+}
+
+.mission-item .reward {
+    font-weight: bold;
+    color: var(--color-secondary);
+}
+
+.mission-item.locked {
+    opacity: 0.6;
+}
+
+#close-missions-btn, #close-achievements-btn { margin-top: 20px; background: #c0392b; color: white; }
+
+/* --- Estilos de Logros (NUEVO) --- */
+#achievements-menu {
+    display: none; /* Se controla con JS */
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    z-index: 200;
+    padding-top: 5vh;
+    box-sizing: border-box;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+#achievements-menu h2 {
+    font-family: var(--font-title);
+    font-size: 42px;
+    color: var(--color-secondary); /* Dorado */
+    text-shadow: 0 0 15px var(--color-secondary);
+}
+
+#achievements-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 80%;
+    max-width: 900px;
+    height: 65vh;
+    overflow-y: auto;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid var(--color-secondary); /* Borde dorado */
+    border-radius: 15px;
+}
+
+.achievement-item {
+    background: rgba(255, 215, 0, 0.05);
+    border-left: 5px solid #7f8c8d; /* Gris por defecto */
+    padding: 15px 20px;
+    border-radius: 8px;
+    transition: all 0.3s;
+    animation: fadeInUp 0.4s ease-out both;
+}
+
+.achievement-item.unlocked {
+    border-left-color: var(--color-secondary); /* Dorado para desbloqueado */
+    background: rgba(255, 215, 0, 0.15);
+}
+
+#game-container:fullscreen {
+    background-image: url('img/img.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Centra verticalmente el contenido del juego */
+    overflow-y: auto; /* Permite scroll si el contenido es muy grande */
+}
+
+#game-container h1 {
+    font-family: var(--font-title);
+    font-size: 28px;
+    margin: 0 0 10px 0;
+    color: #fff;
+    text-shadow: 0 0 10px var(--color-primary);
+}
+
+#ui {
+    display: flex;
+    justify-content: space-between; /* Distribuye las 3 secciones */
+    width: 800px;
+    margin-top: 10px;
+    padding: 10px;
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 8px;
+    box-sizing: border-box;
+    border: 1px solid rgba(44, 232, 232, 0.3);
+}
+
+.ui-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#ui-left {
+    align-items: flex-start;
+}
+
+#ui-center {
+    align-items: center;
+}
+
+#ui-right {
+    align-items: flex-end;
+}
+
+#lives, #score, #shields, #skill, #target, #speed-display, #boss-health, #coins-display, #diamonds-display {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+#shields, #score {
+    color: var(--color-secondary);
+}
+
+#skill {
+    color: var(--color-special);
+}
+
+#skill-timer-container {
+    width: 100px;
+    height: 10px;
+    background-color: rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--color-special);
+    border-radius: 5px;
+    margin-top: 5px;
+    align-self: center; /* Para alinear con el resto de elementos */
+}
+
+#skill-timer-bar {
+    width: 100%;
+    height: 100%;
+    background-color: var(--color-special);
+    border-radius: 4px;
+    transition: width 0.1s linear; /* Transición suave */
+}
+
+#slow-motion-timer-container {
+    width: 100px;
+    height: 10px;
+    background-color: rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--color-special);
+    border-radius: 5px;
+    margin-top: 5px;
+    align-self: center;
+}
+
+#slow-motion-timer-bar {
+    width: 100%;
+    height: 100%;
+    background-color: var(--color-special);
+    border-radius: 4px;
+    transition: width 0.1s linear;
+}
+
+#target, #phase-cooldown-display {
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--color-danger); /* Un rojo/rosa vibrante */
+    text-shadow: 0 0 10px var(--color-danger), 0 0 20px var(--color-danger);
+    margin-top: 5px;
+    animation: pulse-combo 0.5s infinite alternate;
+}
+#target {
+    color: var(--color-success); /* Restaurando el color verde para el objetivo del jefe */
+    text-shadow: none; /* Quitamos la sombra del combo */
+}
+
+#combo-display {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    margin-top: 8px;
+    width: 150px; /* Ancho fijo para la barra */
+}
+
+#combo-text {
+    font-size: 16px;
+    font-weight: bold;
+    color: #ffae42; /* Naranja ámbar */
+    text-shadow: 0 0 8px #ffae42;
+}
+
+#combo-timer-bar-container {
+    width: 100%;
+    height: 8px;
+    background-color: rgba(0, 0, 0, 0.5);
+    border: 1px solid #ffae42;
+    border-radius: 4px;
+}
+
+#combo-timer-bar {
+    width: 100%;
+    height: 100%;
+    background-color: #ffae42;
+    border-radius: 3px;
+    transition: width 0.1s linear, background-color 0.2s linear;
+}
+
+#target {
+    color: var(--color-success); /* Restaurando el color verde para el objetivo del jefe */
+    text-shadow: none; /* Quitamos la sombra del combo */
+}
+
+@keyframes pulse-combo {
+    from { transform: scale(1); opacity: 0.9; }
+    to { transform: scale(1.05); opacity: 1; }
+}
+
+#ring-indicator {
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--color-secondary);
+    text-shadow: 0 0 8px var(--color-secondary);
+    margin-top: 5px;
+}
+
+#gameCanvas {
+    background: var(--color-dark-bg);
+    border: 3px solid var(--color-primary);
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(44, 232, 232, 0.4);
+}
+
+#controls {
+    margin-top: 15px;
+    display: flex;
+    gap: 15px;
+}
+
+.select-char-btn, #back-to-menu-btn, #pause-btn, #restart-btn, #transition-map-btn, #transition-change-char-btn, #ingame-main-menu-btn, #fullscreen-btn, #close-shop-btn, #close-arsenal-btn, #map-back-to-menu-btn, #close-missions-btn, #close-achievements-btn, #achievements-btn {
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.select-char-btn:hover {
+    background: #27ae60;
+}
+
+#back-to-menu-btn, #ingame-main-menu-btn, #map-back-to-menu-btn {
+    background: var(--color-map);
+    color: white;
+}
+
+#back-to-menu-btn:hover, #ingame-main-menu-btn:hover, #map-back-to-menu-btn:hover {
+    background: #d35400;
+}
+
+#close-shop-btn:hover, #close-arsenal-btn:hover, #close-missions-btn:hover, #close-achievements-btn:hover {
+    background: #e74c3c;
+}
+
+/* --- Estilos del Contenedor del Juego --- */
+#game-container {
+    display: none; /* Se controla con JS */
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: fixed; /* Lo fijamos para que ocupe toda la pantalla */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8); /* Fondo oscuro consistente */
+    z-index: 10; /* Asegura que esté por encima del menú principal */
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+/* --- Estilos del Arsenal --- */
+#arsenal-menu {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    z-index: 200;
+    padding-top: 5vh;
+    box-sizing: border-box;
+    transition: background 0.5s ease-in-out; /* Transición suave para el cambio de fondo */
+}
+
+/* --- Fondos Dinámicos del Arsenal --- */
+.arsenal-bg-default {
+    background: rgba(0, 0, 0, 0.9); /* Fondo por defecto si no se ha completado ningún nivel */
+}
+.arsenal-bg-level-1 { /* Tierras Ardientes */
+    background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), 
+                radial-gradient(ellipse at bottom, #ff4500, #2c1515 80%);
+}
+.arsenal-bg-level-2 { /* Páramos Sombríos */
+    background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), 
+                radial-gradient(ellipse at bottom, #4B0082, #1a001a 80%);
+}
+.arsenal-bg-level-3 { /* Cavernas de Cristal */
+    background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), 
+                radial-gradient(ellipse at bottom, #003366, #000033 80%);
+}
+.arsenal-bg-level-4 { /* Corazón del Vacío */
+    background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), 
+                radial-gradient(ellipse at bottom, #1A001A, #000 80%);
+}
+.arsenal-bg-level-5 { /* Aberración del Vacío (Victoria) */
+    background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), 
+                radial-gradient(ellipse at bottom, #ffd700, #4B0082 90%);
+}
+
+#arsenal-menu h2 {
+    font-family: var(--font-title);
+    font-size: 42px;
+    color: #3498db; /* Azul */
+    text-shadow: 0 0 15px #3498db; /* Azul */
+}
+
+#arsenal-items-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 20px;
+    width: 80%;
+    max-width: 1200px;
+    height: 60vh;
+    overflow-y: auto;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid #3498db;
+    border-radius: 15px;
+}
+
+.arsenal-item {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    padding: 20px;
+}
+.arsenal-item h3 { margin-top: 0; color: #3498db; }
+.arsenal-item p { font-size: 14px; color: #ccc; }
+.arsenal-category-header {
+    grid-column: 1 / -1; /* Ocupa todas las columnas */
+    color: var(--color-secondary);
+    font-size: 22px;
+    border-bottom: 2px solid var(--color-secondary);
+    padding-bottom: 10px;
+    margin: 20px 0 10px 0;
+}
+
+.arsenal-item.aura-item {
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.arsenal-item.aura-item:hover {
+    background: rgba(255, 215, 0, 0.2);
+}
+
+.arsenal-item .equipped-on {
+    font-size: 12px;
+    color: var(--color-secondary);
+}
+
+.arsenal-item .equip-btn {
+    padding: 8px 12px;
+    font-size: 14px;
+    background: var(--color-success);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background-color 0.2s;
+}
+
+.arsenal-item .equip-btn.unequip {
+    background: var(--color-danger); /* Rojo para indicar desequipar */
+}
+
+/* Nueva lista de héroes para equipar auras */
+.equip-heroes-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.hero-equip-row {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+}
+
+.hero-equip-btn {
+    flex-grow: 1;
+    background-color: #444;
+    border: 1px solid #666;
+    text-align: center; /* Centramos el texto del botón */
+}
+
+.hero-equip-btn:hover {
+    background-color: #555;
+    border-color: var(--color-primary);
+}
+
+.hero-equip-btn.unequip {
+    background-color: var(--color-primary);
+    color: black;
+    font-weight: bold;
+    border-color: var(--color-primary);
+}
+
+/* --- Estilos del Menú de Guerreros (NUEVO) --- */
+#warriors-menu {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    z-index: 200;
+    padding-top: 5vh;
+    box-sizing: border-box;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+#warriors-menu h2 {
+    font-family: var(--font-title);
+    font-size: 42px;
+    color: var(--color-primary);
+    text-shadow: 0 0 15px var(--color-primary);
+}
+
+#warriors-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    width: 80%;
+    max-width: 1400px;
+    height: 65vh;
+    overflow-y: auto;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid var(--color-primary);
+    border-radius: 15px;
+}
+
+.warrior-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+}
+
+.warrior-card h3 {
+    font-family: var(--font-title);
+    margin-top: 0;
+    color: var(--color-secondary);
+}
+
+.warrior-card .warrior-icon {
+    font-size: 60px;
+    margin-bottom: 15px;
+}
+
+.warrior-equipment {
+    text-align: left;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.warrior-equipment p {
+    margin: 5px 0;
+}
+#pause-btn {
+    background: #ffa500;
+    color: black;
+}
+
+#pause-btn:hover {
+    background: #ff8c00;
+}
+
+#fullscreen-btn {
+    background: #3498db; /* Azul */
+    color: white;
+}
+
+#fullscreen-btn:hover {
+    background: #2980b9;
+}
+
+#restart-btn, #close-warriors-btn {
+    background: var(--color-success);
+    color: white;
+}
+
+#restart-btn:hover {
+    background: #2ca578;
+}
+#close-warriors-btn:hover {
+    background: #2ca578;
+}
+
+
+/* Estilos para la notificación de logros (Toast) */
+.toast {
+    visibility: hidden;
+    min-width: 250px;
+    background-color: var(--color-success);
+    color: #fff;
+    text-align: center;
+    border-radius: 5px;
+    padding: 16px;
+    position: absolute;
+    z-index: 1;
+    top: 30px;
+    right: 30px;
+    font-size: 17px;
+    box-shadow: 0 0 15px rgba(46, 204, 113, 0.6);
+}
+
+/* Toast para logros de monedas (NUEVO) */
+.toast.coin-toast {
+    background-color: var(--color-secondary); /* Dorado */
+    color: var(--color-dark-bg);
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+}
+
+.toast.show {
+    visibility: visible;
+    animation: fadein 0.5s, fadeout 0.5s 2.5s;
+}
+
+@keyframes fadein { from {top: 0; opacity: 0;} to {top: 30px; opacity: 1;} }
+@keyframes fadeout { from {top: 30px; opacity: 1;} to {top: 0; opacity: 0;} }

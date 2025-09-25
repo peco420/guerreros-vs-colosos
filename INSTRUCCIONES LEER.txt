@@ -1,0 +1,2 @@
+¡Abre el archivo index.html en tu navegador para comenzar a jugar! El juego guarda automáticamente todo tu progreso (personajes, monedas, mejoras y puntuación máxima) en tu navegador usando localStorage. ¡Puedes cerrar la ventana y continuar tu aventura más tarde!
+Saludos, Pequito ♥.
